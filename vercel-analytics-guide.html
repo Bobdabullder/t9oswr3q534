@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vercel Web Analytics Setup Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica',
+                'Arial', sans-serif;
+            line-height: 1.6;
+            color: #1e293b;
+            background: #f8fafc;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .toc {
+            background: white;
+            border-left: 4px solid #2563eb;
+            padding: 1.5rem;
+            margin: 2rem 0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .toc h2 {
+            margin-bottom: 1rem;
+            color: #2563eb;
+        }
+
+        .toc ul {
+            list-style: none;
+        }
+
+        .toc li {
+            margin: 0.5rem 0;
+        }
+
+        .toc a {
+            color: #2563eb;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .toc a:hover {
+            color: #1e40af;
+            text-decoration: underline;
+        }
+
+        section {
+            background: white;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        h3 {
+            color: #1e293b;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        p, li {
+            margin-bottom: 0.75rem;
+        }
+
+        ul, ol {
+            margin-left: 1.5rem;
+        }
+
+        code {
+            background: #f1f5f9;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #e11d48;
+        }
+
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .note {
+            background: #dbeafe;
+            border-left: 4px solid #2563eb;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+
+        .note strong {
+            color: #2563eb;
+        }
+
+        .tabs {
+            margin: 1rem 0;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-button {
+            background: white;
+            border: 2px solid #e2e8f0;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            border-radius: 6px 6px 0 0;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .tab-button.active {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+
+        .tab-button:hover {
+            border-color: #2563eb;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .framework-section {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border-left: 4px solid #2563eb;
+        }
+
+        .framework-section h4 {
+            color: #2563eb;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+
+        footer a {
+            color: #2563eb;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        .highlight {
+            background: #fef08a;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🚀 Vercel Web Analytics Setup Guide</h1>
+        <p>Get started with Vercel Web Analytics in minutes</p>
+    </header>
+
+    <div class="container">
+        <section class="toc">
+            <h2>📋 Table of Contents</h2>
+            <ul>
+                <li><a href="#prerequisites">Prerequisites</a></li>
+                <li><a href="#enable">Enable Web Analytics</a></li>
+                <li><a href="#install">Install Package</a></li>
+                <li><a href="#frameworks">Framework Setup</a></li>
+                <li><a href="#deploy">Deploy to Vercel</a></li>
+                <li><a href="#dashboard">View Data</a></li>
+                <li><a href="#next-steps">Next Steps</a></li>
+            </ul>
+        </section>
+
+        <section id="prerequisites">
+            <h2>📦 Prerequisites</h2>
+            <p>Before getting started with Vercel Web Analytics, make sure you have:</p>
+            <ul>
+                <li><strong>A Vercel account</strong> - <a href="https://vercel.com/signup" target="_blank">Sign up for free</a></li>
+                <li><strong>A Vercel project</strong> - <a href="https://vercel.com/new" target="_blank">Create a new project</a></li>
+                <li><strong>Vercel CLI installed</strong> - Use your package manager:
+                    <pre><code># Using pnpm
+pnpm i vercel
+
+# Using yarn
+yarn i vercel
+
+# Using npm
+npm i vercel
+
+# Using bun
+bun i vercel</code></pre>
+                </li>
+            </ul>
+        </section>
+
+        <section id="enable">
+            <h2>⚙️ Enable Web Analytics in Vercel</h2>
+            <ol>
+                <li>Go to your <a href="https://vercel.com/dashboard" target="_blank">Vercel dashboard</a></li>
+                <li>Select your Project</li>
+                <li>Click the <span class="highlight">Analytics</span> tab</li>
+                <li>Click <span class="highlight">Enable</span> from the dialog</li>
+            </ol>
+            <div class="note">
+                <strong>💡 Note:</strong> Enabling Web Analytics will add new routes (scoped at <code>/_vercel/insights/*</code>) after your next deployment.
+            </div>
+        </section>
+
+        <section id="install">
+            <h2>📥 Add @vercel/analytics to Your Project</h2>
+            <p>Using the package manager of your choice, add the <code>@vercel/analytics</code> package:</p>
+            <pre><code># Using pnpm
+pnpm i @vercel/analytics
+
+# Using yarn
+yarn i @vercel/analytics
+
+# Using npm
+npm i @vercel/analytics
+
+# Using bun
+bun i @vercel/analytics</code></pre>
+        </section>
+
+        <section id="frameworks">
+            <h2>🎯 Framework-Specific Integration</h2>
+
+            <div class="framework-section">
+                <h4>Next.js (Pages Directory)</h4>
+                <p>Add the following code to your <code>pages/_app.tsx</code>:</p>
+                <pre><code>import type { AppProps } from "next/app";
+import { Analytics } from "@vercel/analytics/next";
+
+function MyApp({ Component, pageProps }: AppProps) {
+  return (
+    &lt;&gt;
+      &lt;Component {...pageProps} /&gt;
+      &lt;Analytics /&gt;
+    &lt;/&gt;
+  );
+}
+
+export default MyApp;</code></pre>
+            </div>
+
+            <div class="framework-section">
+                <h4>Next.js (App Directory)</h4>
+                <p>Add the following code to your <code>app/layout.tsx</code>:</p>
+                <pre><code>import { Analytics } from "@vercel/analytics/next";
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;head&gt;
+        &lt;title&gt;Next.js&lt;/title&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        {children}
+        &lt;Analytics /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+            </div>
+
+            <div class="framework-section">
+                <h4>Remix</h4>
+                <p>Add the following code to your <code>app/root.tsx</code>:</p>
+                <pre><code>import {
+  Links,
+  LiveReload,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+} from "@remix-run/react";
+import { Analytics } from "@vercel/analytics/remix";
+
+export default function App() {
+  return (
+    &lt;html lang="en"&gt;
+      &lt;head&gt;
+        &lt;meta charSet="utf-8" /&gt;
+        &lt;meta name="viewport" content="width=device-width, initial-scale=1" /&gt;
+        &lt;Meta /&gt;
+        &lt;Links /&gt;
+      &lt;/head&gt;
+      &lt;body&gt;
+        &lt;Analytics /&gt;
+        &lt;Outlet /&gt;
+        &lt;ScrollRestoration /&gt;
+        &lt;Scripts /&gt;
+        &lt;LiveReload /&gt;
+      &lt;/body&gt;
+    &lt;/html&gt;
+  );
+}</code></pre>
+            </div>
+
+            <div class="framework-section">
+                <h4>React / Create React App</h4>
+                <p>Add the following code to your main <code>App.tsx</code>:</p>
+                <pre><code>import { Analytics } from "@vercel/analytics/react";
+
+export default function App() {
+  return (
+    &lt;div&gt;
+      {/* ... */}
+      &lt;Analytics /&gt;
+    &lt;/div&gt;
+  );
+}</code></pre>
+                <div class="note">
+                    <strong>💡 Note:</strong> When using the plain React implementation, there is no route support.
+                </div>
+            </div>
+
+            <div class="framework-section">
+                <h4>Vue</h4>
+                <p>Add the following code to your <code>src/App.vue</code>:</p>
+                <pre><code>&lt;script setup lang="ts"&gt;
+import { Analytics } from '@vercel/analytics/vue';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;Analytics /&gt;
+  &lt;!-- your content --&gt;
+&lt;/template&gt;</code></pre>
+                <div class="note">
+                    <strong>💡 Note:</strong> Route support is automatically enabled if you're using <code>vue-router</code>.
+                </div>
+            </div>
+
+            <div class="framework-section">
+                <h4>Nuxt</h4>
+                <p>Add the following code to your <code>app.vue</code>:</p>
+                <pre><code>&lt;script setup lang="ts"&gt;
+import { Analytics } from '@vercel/analytics/nuxt';
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;Analytics /&gt;
+  &lt;NuxtPage /&gt;
+&lt;/template&gt;</code></pre>
+            </div>
+
+            <div class="framework-section">
+                <h4>SvelteKit</h4>
+                <p>Add the following code to your <code>src/routes/+layout.ts</code>:</p>
+                <pre><code>import { dev } from "$app/environment";
+import { injectAnalytics } from "@vercel/analytics/sveltekit";
+
+injectAnalytics({ mode: dev ? "development" : "production" });</code></pre>
+            </div>
+
+            <div class="framework-section">
+                <h4>Astro</h4>
+                <p>Add the following code to your <code>src/layouts/Base.astro</code>:</p>
+                <pre><code>---
+import Analytics from '@vercel/analytics/astro';
+---
+
+&lt;html lang="en"&gt;
+	&lt;head&gt;
+      &lt;meta charset="utf-8" /&gt;
+      &lt;Analytics /&gt;
+	&lt;/head&gt;
+	&lt;body&gt;
+		&lt;slot /&gt;
+    &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                <div class="note">
+                    <strong>💡 Note:</strong> The <code>Analytics</code> component is available in version <code>@vercel/analytics@1.4.0</code> and later.
+                </div>
+            </div>
+
+            <div class="framework-section">
+                <h4>Plain HTML</h4>
+                <p>For plain HTML sites, add the following script to your <code>.html</code> files:</p>
+                <pre><code>&lt;script&gt;
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+&lt;/script&gt;
+&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
+                <div class="note">
+                    <strong>💡 Note:</strong> When using the HTML implementation, there is <span class="highlight">no need to install</span> the <code>@vercel/analytics</code> package. However, there is no route support.
+                </div>
+            </div>
+
+            <div class="framework-section">
+                <h4>Other Frameworks</h4>
+                <p>Import the <code>inject</code> function from the package, which will add the tracking script to your app:</p>
+                <pre><code>import { inject } from "@vercel/analytics";
+
+inject();</code></pre>
+                <div class="note">
+                    <strong>💡 Note:</strong> This should only be called once in your app, and must run in the client. There is no route support with the <code>inject</code> function.
+                </div>
+            </div>
+        </section>
+
+        <section id="deploy">
+            <h2>🚀 Deploy Your App to Vercel</h2>
+            <p>Deploy your app using the Vercel CLI:</p>
+            <pre><code>vercel deploy</code></pre>
+            <p>Or, we recommend connecting your project's Git repository, which will enable Vercel to deploy your latest commits to main automatically without terminal commands.</p>
+            <p>Once your app is deployed, it will start tracking visitors and page views.</p>
+            <div class="note">
+                <strong>💡 Note:</strong> If everything is set up properly, you should be able to see a Fetch/XHR request in your browser's Network tab from <code>/_vercel/insights/view</code> when you visit any page.
+            </div>
+        </section>
+
+        <section id="dashboard">
+            <h2>📊 View Your Data in the Dashboard</h2>
+            <ol>
+                <li>Go to your <a href="https://vercel.com/dashboard" target="_blank">Vercel dashboard</a></li>
+                <li>Select your project</li>
+                <li>Click the <span class="highlight">Analytics</span> tab</li>
+            </ol>
+            <p>After a few days of visitors, you'll be able to start exploring your data by viewing and filtering the panels.</p>
+            <p><strong>Users on Pro and Enterprise plans</strong> can also add custom events to their data to track user interactions such as button clicks, form submissions, or purchases.</p>
+        </section>
+
+        <section id="next-steps">
+            <h2>🎓 Next Steps</h2>
+            <p>Now that you have Vercel Web Analytics set up, explore the following topics to learn more:</p>
+            <ul>
+                <li><a href="https://vercel.com/docs/analytics/package" target="_blank">Learn how to use the @vercel/analytics package</a></li>
+                <li><a href="https://vercel.com/docs/analytics/custom-events" target="_blank">Learn how to set custom events</a></li>
+                <li><a href="https://vercel.com/docs/analytics/filtering" target="_blank">Learn about filtering data</a></li>
+                <li><a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank">Read about privacy and compliance</a></li>
+                <li><a href="https://vercel.com/docs/analytics/limits-and-pricing" target="_blank">Explore pricing</a></li>
+                <li><a href="https://vercel.com/docs/analytics/troubleshooting" target="_blank">Troubleshooting</a></li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>✅ Summary</h2>
+            <p>You now have everything you need to set up and start using Vercel Web Analytics! Here's a quick recap:</p>
+            <ol>
+                <li>✓ Enable Web Analytics in your Vercel project dashboard</li>
+                <li>✓ Install <code>@vercel/analytics</code> package</li>
+                <li>✓ Add the Analytics component to your app (framework-specific)</li>
+                <li>✓ Deploy your app to Vercel</li>
+                <li>✓ View your analytics data in the dashboard</li>
+            </ol>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Vercel Web Analytics Guide. Learn more at <a href="https://vercel.com" target="_blank">vercel.com</a></p>
+    </footer>
+</body>
+</html>
